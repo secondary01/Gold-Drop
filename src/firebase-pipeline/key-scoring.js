@@ -53,7 +53,8 @@ export async function probeKey(key, fetchImpl = fetch) {
 
   score = Math.max(0, Math.min(100, score));
 
-  let status: 'healthy' | 'throttled' | 'slow' | 'quarantined' | 'failed' = 'healthy';
+  /** @type {'healthy' | 'throttled' | 'slow' | 'quarantined' | 'failed'} */
+  let status = 'healthy';
   if (score < QUARANTINE_THRESHOLD) status = 'quarantined';
   else if (score < 70) status = 'throttled';
   else if (latency > 1000) status = 'slow';

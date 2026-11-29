@@ -15,7 +15,11 @@
     "inspect": "node scratch/firebase-inspect.mjs",
     "telegram:login": "node telegram-login.js",
     "telegram:check": "node telegram-login.js --check",
-    "telegram:audit": "node scratch/telegram-audit.mjs"
+    "telegram:audit": "node scratch/telegram-audit.mjs",
+    "check": "node scripts/check-source.mjs",
+    "test:tooling": "node --test test/tooling/*.test.mjs",
+    "quality": "npm run check && npm run test:tooling",
+    "audit:dependencies": "npm audit --package-lock-only --ignore-scripts --omit=dev --audit-level=high && npm --prefix toing-railway audit --package-lock-only --ignore-scripts --omit=dev --audit-level=high"
   },
   "dependencies": {
     "axios": "^1.21.1",

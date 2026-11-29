@@ -6,12 +6,13 @@ import { StateMachine } from './state-machine.js';
 import { KeyPool } from './key-pool.js';
 import { Dashboard } from './dashboard.js';
 import { Ingest } from './ingest.js';
-import { PipelineConfig } from './models.ts';
+/** @typedef {import('./models.ts').PipelineConfig} PipelineConfig */
 
 async function main() {
   console.log('🚀 Starting Firebase Phone-Registration Pipeline...');
 
   // Load config from env
+  /** @type {PipelineConfig} */
   const config = {
     poolSize: parseInt(process.env.POOL_SIZE || '100', 10),
     keyCap: parseInt(process.env.KEY_CAP || '8', 10),
@@ -21,7 +22,7 @@ async function main() {
     rescanInterval: parseInt(process.env.RESCAN_INTERVAL || '60000', 10),
     pipelineDb: process.env.PIPELINE_DB || 'data/pipeline.db',
     maskSecrets: process.env.MASK_SECRETS !== '0',
-  } as PipelineConfig;
+  };
 
   // Initialize components
   const sm = new StateMachine(config.pipelineDb);
