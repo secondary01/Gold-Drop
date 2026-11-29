@@ -66,7 +66,7 @@ jobs:
           echo "Chal raha hai: $INST"
 
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Node setup
         uses: actions/setup-node@v4
